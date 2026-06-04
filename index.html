@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>REWORN — Curated Pre-Loved Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F3EE;
+    --warm-white: #FDFAF6;
+    --charcoal: #1C1C1A;
+    --mid: #5A5751;
+    --muted: #9A9590;
+    --accent: #B8956A;
+    --accent-light: #E8D5BC;
+    --border: rgba(28,28,26,0.1);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(253,250,246,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif); font-size: 1.5rem; font-weight: 400;
+    letter-spacing: 0.18em; color: var(--charcoal); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mid); text-decoration: none; transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--charcoal); }
+  .nav-icons { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-icons button {
+    background: none; border: none; cursor: pointer;
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mid); transition: color 0.25s;
+  }
+  .nav-icons button:hover { color: var(--charcoal); }
+  .cart-btn {
+    background: var(--charcoal) !important; color: var(--warm-white) !important;
+    padding: 0.5rem 1.4rem !important; letter-spacing: 0.1em !important;
+  }
+  .cart-btn:hover { background: var(--accent) !important; color: var(--warm-white) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+    background: var(--cream);
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem; font-weight: 400;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 5vw, 5.5rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--charcoal); margin-bottom: 1.8rem;
+  }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 0.95rem; color: var(--mid); line-height: 1.8;
+    max-width: 400px; margin-bottom: 3rem; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1.2rem; align-items: center; }
+  .btn-primary {
+    background: var(--charcoal); color: var(--warm-white);
+    padding: 0.85rem 2.4rem;
+    font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.14em;
+    text-transform: uppercase; border: none; cursor: pointer;
+    transition: background 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-ghost {
+    background: none; color: var(--mid); border: none; cursor: pointer;
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--muted); padding-bottom: 2px;
+    transition: color 0.25s, border-color 0.25s;
+  }
+  .btn-ghost:hover { color: var(--charcoal); border-color: var(--charcoal); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 4rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--serif); font-size: 2rem; font-weight: 400;
+    color: var(--charcoal); display: block;
+  }
+  .stat-label {
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.2rem;
+  }
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--charcoal);
+  }
+  .hero-image-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 100%; gap: 3px;
+  }
+  .hero-img-cell {
+    overflow: hidden; position: relative;
+  }
+  .hero-img-cell img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.7s ease;
+  }
+  .hero-img-cell:hover img { transform: scale(1.05); }
+  .hero-img-overlay {
+    position: absolute; bottom: 1rem; left: 1rem;
+    background: rgba(253,250,246,0.92);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--charcoal);
+  }
+  .hero-img-cell.large { grid-row: span 2; }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--charcoal); color: var(--accent-light);
+    padding: 0.9rem 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0 3rem; flex-shrink: 0;
+  }
+  .marquee-dot { color: var(--accent); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 5rem; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem; font-weight: 400;
+  }
+  .section-title {
+    font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300; color: var(--charcoal); line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+  .section-sub {
+    font-size: 0.9rem; color: var(--mid); max-width: 520px; line-height: 1.8;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories { background: var(--cream); }
+  .categories-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+  .cat-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px; background: var(--charcoal);
+  }
+  .cat-card {
+    position: relative; overflow: hidden; cursor: pointer;
+    aspect-ratio: 3/4;
+    background: var(--cream);
+  }
+  .cat-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+    filter: brightness(0.88);
+  }
+  .cat-card:hover img { transform: scale(1.06); filter: brightness(0.75); }
+  .cat-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem 1.5rem 1.5rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.55));
+  }
+  .cat-name {
+    font-family: var(--serif); font-size: 1.5rem; font-weight: 400;
+    color: #fff; letter-spacing: 0.04em; display: block;
+  }
+  .cat-count {
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.65); margin-top: 0.3rem;
+  }
+  .cat-arrow {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .cat-card:hover .cat-arrow { opacity: 1; }
+
+  /* ── PRODUCTS ── */
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+  .filter-tabs { display: flex; gap: 0; }
+  .filter-tab {
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.55rem 1.4rem; border: 1px solid var(--border);
+    background: none; cursor: pointer; color: var(--muted);
+    transition: all 0.2s; margin-left: -1px;
+  }
+  .filter-tab.active {
+    background: var(--charcoal); color: var(--warm-white); border-color: var(--charcoal);
+    z-index: 1;
+  }
+  .filter-tab:hover:not(.active) { background: var(--cream); color: var(--charcoal); }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .product-card { cursor: pointer; }
+  .product-img {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4; background: var(--cream); margin-bottom: 1rem;
+  }
+  .product-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.55s ease;
+  }
+  .product-card:hover .product-img img { transform: scale(1.06); }
+  .product-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    background: var(--warm-white); color: var(--charcoal);
+  }
+  .product-badge.rare {
+    background: var(--charcoal); color: var(--warm-white);
+  }
+  .product-quick {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: var(--charcoal); color: var(--warm-white);
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.7rem; text-align: center;
+    transform: translateY(100%); transition: transform 0.3s ease;
+    border: none; cursor: pointer; width: 100%;
+  }
+  .product-card:hover .product-quick { transform: translateY(0); }
+  .product-save {
+    position: absolute; top: 1rem; right: 1rem;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--warm-white); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; transition: background 0.2s;
+  }
+  .product-save:hover { background: var(--accent-light); }
+  .product-brand {
+    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.3rem;
+  }
+  .product-name {
+    font-family: var(--serif); font-size: 1.05rem; font-weight: 400;
+    color: var(--charcoal); margin-bottom: 0.5rem;
+  }
+  .product-meta {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .product-price {
+    font-size: 0.95rem; font-weight: 400; color: var(--charcoal);
+  }
+  .product-original {
+    font-size: 0.8rem; color: var(--muted); text-decoration: line-through;
+    margin-left: 0.5rem;
+  }
+  .product-cond {
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-light);
+    padding: 0.2rem 0.6rem;
+  }
+
+  /* ── EDITORIAL ── */
+  .editorial {
+    background: var(--charcoal); color: var(--warm-white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    padding: 0;
+  }
+  .editorial-text {
+    padding: 7rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .editorial .section-label { color: var(--accent); }
+  .editorial .section-title { color: var(--warm-white); margin-bottom: 1.5rem; }
+  .editorial .section-sub { color: rgba(253,250,246,0.6); }
+  .editorial-points { margin-top: 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .editorial-point { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .ep-num {
+    font-family: var(--serif); font-size: 1.4rem; font-weight: 300;
+    color: var(--accent); flex-shrink: 0; line-height: 1;
+  }
+  .ep-title {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+    margin-bottom: 0.25rem; color: var(--warm-white);
+  }
+  .ep-body { font-size: 0.85rem; color: rgba(253,250,246,0.55); line-height: 1.7; }
+  .editorial-visual {
+    position: relative; overflow: hidden;
+    min-height: 560px;
+  }
+  .editorial-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.75) saturate(0.9);
+  }
+  .editorial-quote {
+    position: absolute; bottom: 3rem; left: 3rem; right: 3rem;
+    font-family: var(--serif); font-size: 1.3rem; font-style: italic;
+    color: #fff; line-height: 1.5;
+    border-left: 2px solid var(--accent); padding-left: 1.5rem;
+  }
+
+  /* ── BRANDS ── */
+  .brands { background: var(--cream); }
+  .brands-header { text-align: center; margin-bottom: 3.5rem; }
+  .brands-header .section-label, .brands-header .section-title { text-align: center; }
+  .brands-header .section-sub { margin: 0 auto; text-align: center; }
+  .brands-grid {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 0; border: 1px solid var(--border);
+  }
+  .brand-cell {
+    flex: 0 0 20%; min-width: 160px;
+    border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.25s;
+    cursor: pointer;
+  }
+  .brand-cell:hover { background: var(--warm-white); }
+  .brand-name {
+    font-family: var(--serif); font-size: 1.1rem; font-weight: 400;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mid); transition: color 0.25s;
+  }
+  .brand-cell:hover .brand-name { color: var(--charcoal); }
+
+  /* ── PROCESS ── */
+  .process { background: var(--warm-white); }
+  .process-header { margin-bottom: 4rem; max-width: 540px; }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; background: var(--border);
+  }
+  .process-step {
+    background: var(--warm-white); padding: 2.5rem 2rem;
+  }
+  .step-num {
+    font-family: var(--serif); font-size: 3rem; font-weight: 300;
+    color: var(--accent-light); line-height: 1; margin-bottom: 1.5rem;
+  }
+  .step-title {
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; color: var(--charcoal); margin-bottom: 0.8rem;
+  }
+  .step-body { font-size: 0.85rem; color: var(--mid); line-height: 1.8; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--cream); text-align: center; }
+  .testimonials .section-label, .testimonials .section-title { text-align: center; }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .testi-card {
+    background: var(--warm-white); padding: 2.5rem 2rem;
+    border: 1px solid var(--border); text-align: left;
+  }
+  .testi-stars { color: var(--accent); font-size: 0.8rem; margin-bottom: 1.2rem; letter-spacing: 0.1em; }
+  .testi-text {
+    font-family: var(--serif); font-size: 1rem; font-style: italic;
+    color: var(--charcoal); line-height: 1.8; margin-bottom: 1.5rem;
+  }
+  .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+  .testi-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent-light); display: flex; align-items: center;
+    justify-content: center; font-size: 0.75rem; color: var(--accent);
+    font-weight: 500; flex-shrink: 0;
+  }
+  .testi-name { font-size: 0.8rem; font-weight: 500; color: var(--charcoal); }
+  .testi-loc { font-size: 0.73rem; color: var(--muted); letter-spacing: 0.06em; }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: var(--charcoal); color: var(--warm-white);
+    text-align: center; padding: 6rem 5rem;
+  }
+  .newsletter .section-label { color: var(--accent); }
+  .newsletter .section-title { color: var(--warm-white); margin: 0 auto 1rem; }
+  .newsletter .section-sub { color: rgba(253,250,246,0.55); margin: 0 auto 3rem; }
+  .nl-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto; }
+  .nl-input {
+    flex: 1; padding: 0.9rem 1.2rem;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: var(--warm-white); font-family: var(--sans); font-size: 0.85rem;
+    outline: none;
+  }
+  .nl-input::placeholder { color: rgba(253,250,246,0.35); }
+  .nl-input:focus { border-color: var(--accent); }
+  .nl-submit {
+    background: var(--accent); color: var(--warm-white); border: none;
+    padding: 0 2rem; font-family: var(--sans); font-size: 0.75rem;
+    letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+    transition: background 0.25s; white-space: nowrap;
+  }
+  .nl-submit:hover { background: #a07a54; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 4rem 5rem 2.5rem; color: rgba(253,250,246,0.5);
+  }
+  .footer-main {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 3rem;
+  }
+  .footer-brand .nav-logo { color: var(--warm-white); display: block; margin-bottom: 1rem; }
+  .footer-tagline { font-size: 0.85rem; color: rgba(253,250,246,0.45); line-height: 1.7; max-width: 260px; }
+  .footer-col-title {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--warm-white); margin-bottom: 1.2rem; font-weight: 400;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-links a {
+    font-size: 0.85rem; color: rgba(253,250,246,0.5); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--warm-white); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.75rem;
+  }
+  .footer-socials { display: flex; gap: 1.5rem; }
+  .footer-socials a {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(253,250,246,0.5); text-decoration: none; transition: color 0.2s;
+  }
+  .footer-socials a:hover { color: var(--warm-white); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up {
+    animation: fadeUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+  .delay-1 { animation-delay: 0.15s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.45s; }
+  .delay-4 { animation-delay: 0.6s; }
+
+  /* Placeholder images using unsplash */
+  .img-placeholder {
+    width: 100%; height: 100%;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 1.2rem; color: var(--accent);
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">REWORN</a>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#editorial">Our Story</a></li>
+    <li><a href="#sell">Sell</a></li>
+  </ul>
+  <div class="nav-icons">
+    <button>Search</button>
+    <button>Account</button>
+    <button class="cart-btn">Bag (0)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0; padding-top: 80px;">
+  <div class="hero-left">
+    <p class="hero-eyebrow fade-up">Curated Pre-Loved Fashion</p>
+    <h1 class="hero-title fade-up delay-1">
+      Fashion that<br/>tells a <em>story</em>
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      Every piece in our edit has lived a life. We find the rare, the beautiful, 
+      the overlooked — and give them a second chapter.
+    </p>
+    <div class="hero-actions fade-up delay-3">
+      <a href="#shop" class="btn-primary">Explore the Edit</a>
+      <a href="#sell" class="btn-ghost">Sell with us →</a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div>
+        <span class="stat-num">12k+</span>
+        <div class="stat-label">Pieces curated</div>
+      </div>
+      <div>
+        <span class="stat-num">340+</span>
+        <div class="stat-label">Designer brands</div>
+      </div>
+      <div>
+        <span class="stat-num">98%</span>
+        <div class="stat-label">Buyer satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-grid">
+      <div class="hero-img-cell large">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Designer coat" loading="lazy"/>
+        <div class="hero-img-overlay">New arrivals</div>
+      </div>
+      <div class="hero-img-cell">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80" alt="Fashion editorial" loading="lazy"/>
+      </div>
+      <div class="hero-img-cell">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80" alt="Luxury handbag" loading="lazy"/>
+        <div class="hero-img-overlay">Vintage finds</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">Authenticated Luxury <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Free Returns <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Condition Guaranteed <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Carbon Neutral Shipping <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Expert Authentication <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Circular Fashion <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Authenticated Luxury <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Free Returns <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Condition Guaranteed <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Carbon Neutral Shipping <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Expert Authentication <span class="marquote-dot">◆</span></span>
+    <span class="marquee-item">Circular Fashion <span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="shop">
+  <div class="categories-header">
+    <div>
+      <p class="section-label">Browse by category</p>
+      <h2 class="section-title">The Edit</h2>
+    </div>
+    <a href="#" class="btn-ghost">View all →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&q=80" alt="Womenswear" loading="lazy"/>
+      <div class="cat-info">
+        <span class="cat-name">Womenswear</span>
+        <div class="cat-count">2,840 pieces</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=400&q=80" alt="Menswear" loading="lazy"/>
+      <div class="cat-info">
+        <span class="cat-name">Menswear</span>
+        <div class="cat-count">1,920 pieces</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" alt="Bags" loading="lazy"/>
+      <div class="cat-info">
+        <span class="cat-name">Bags</span>
+        <div class="cat-count">640 pieces</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Shoes" loading="lazy"/>
+      <div class="cat-info">
+        <span class="cat-name">Shoes</span>
+        <div class="cat-count">880 pieces</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section style="background: var(--warm-white); padding: 6rem 5rem;">
+  <div class="products-header">
+    <div>
+      <p class="section-label">Fresh to the floor</p>
+      <h2 class="section-title">New Arrivals</h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="setFilter(this)">All</button>
+      <button class="filter-tab" onclick="setFilter(this)">Under $100</button>
+      <button class="filter-tab" onclick="setFilter(this)">Designer</button>
+      <button class="filter-tab" onclick="setFilter(this)">Vintage</button>
+    </div>
+  </div>
+  <div class="products-grid">
+
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80" alt="Wool Coat" loading="lazy"/>
+        <div class="product-badge rare">Rare Find</div>
+        <button class="product-save">♡</button>
+        <button class="product-quick">Quick Add</button>
+      </div>
+      <div class="product-brand">Maxmara</div>
+      <div class="product-name">Madlena Wool Camel Coat</div>
+      <div class="product-meta">
+        <div>
+          <span class="product-price">$285</span>
+          <span class="product-original">$890</span>
+        </div>
+        <span class="product-cond">Excellent</span>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=80" alt="Gucci Bag" loading="lazy"/>
+        <div class="product-badge">Authenticated</div>
+        <button class="product-save">♡</button>
+        <button class="product-quick">Quick Add</button>
+      </div>
+      <div class="product-brand">Gucci</div>
+      <div class="product-name">GG Marmont Mini Bag</div>
+      <div class="product-meta">
+        <div>
+          <span class="product-price">$640</span>
+          <span class="product-original">$1,350</span>
+        </div>
+        <span class="product-cond">Very Good</span>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80" alt="Silk Dress" loading="lazy"/>
+        <div class="product-badge">New In</div>
+        <button class="product-save">♡</button>
+        <button class="product-quick">Quick Add</button>
+      </div>
+      <div class="product-brand">Diane von Furstenberg</div>
+      <div class="product-name">Vintage Wrap Silk Dress</div>
+      <div class="product-meta">
+        <div>
+          <span class="product-price">$88</span>
+          <span class="product-original">$295</span>
+        </div>
+        <span class="product-cond">Good</span>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Sneakers" loading="lazy"/>
+        <div class="product-badge rare">1 of 1</div>
+        <button class="product-save">♡</button>
+        <button class="product-quick">Quick Add</button>
+      </div>
+      <div class="product-brand">Prada</div>
+      <div class="product-name">America's Cup Sneaker</div>
+      <div class="product-meta">
+        <div>
+          <span class="product-price">$320</span>
+          <span class="product-original">$760</span>
+        </div>
+        <span class="product-cond">Excellent</span>
+      </div>
+    </div>
+
+  </div>
+  <div style="text-align: center; margin-top: 3.5rem;">
+    <a href="#" class="btn-primary">View All New Arrivals</a>
+  </div>
+</section>
+
+<!-- EDITORIAL / WHY US -->
+<div class="editorial" id="editorial">
+  <div class="editorial-text">
+    <p class="section-label">The Reworn Standard</p>
+    <h2 class="section-title">Curated with intention</h2>
+    <p class="section-sub">
+      We reject the idea that sustainability means compromise. Every piece is authenticated, 
+      graded, and styled by our in-house team of fashion specialists.
+    </p>
+    <div class="editorial-points">
+      <div class="editorial-point">
+        <span class="ep-num">01</span>
+        <div>
+          <div class="ep-title">Authentication</div>
+          <div class="ep-body">Every designer piece passes a 12-point verification by certified experts. No exceptions.</div>
+        </div>
+      </div>
+      <div class="editorial-point">
+        <span class="ep-num">02</span>
+        <div>
+          <div class="ep-title">Condition Grading</div>
+          <div class="ep-body">Our five-tier system is transparent and photographically documented. What you see is what arrives.</div>
+        </div>
+      </div>
+      <div class="editorial-point">
+        <span class="ep-num">03</span>
+        <div>
+          <div class="ep-title">Circular Returns</div>
+          <div class="ep-body">Changed your mind? We relist pieces we cannot restore — nothing goes to landfill.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="editorial-visual">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Editorial fashion" loading="lazy"/>
+    <div class="editorial-quote">
+      "Luxury is not about newness. It's about quality that endures."
+    </div>
+  </div>
+</div>
+
+<!-- BRANDS -->
+<section class="brands" id="brands">
+  <div class="brands-header">
+    <p class="section-label">Designer labels</p>
+    <h2 class="section-title">Brands We Love</h2>
+    <p class="section-sub">
+      From heritage houses to contemporary darlings — sourced globally, authenticated locally.
+    </p>
+  </div>
+  <div class="brands-grid">
+    <div class="brand-cell"><span class="brand-name">Chanel</span></div>
+    <div class="brand-cell"><span class="brand-name">Prada</span></div>
+    <div class="brand-cell"><span class="brand-name">Gucci</span></div>
+    <div class="brand-cell"><span class="brand-name">Hermès</span></div>
+    <div class="brand-cell"><span class="brand-name">Céline</span></div>
+    <div class="brand-cell"><span class="brand-name">Bottega</span></div>
+    <div class="brand-cell"><span class="brand-name">Saint Laurent</span></div>
+    <div class="brand-cell"><span class="brand-name">Valentino</span></div>
+    <div class="brand-cell"><span class="brand-name">Balenciaga</span></div>
+    <div class="brand-cell"><span class="brand-name">Dior</span></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="process" id="sell">
+  <div class="process-header">
+    <p class="section-label">How it works</p>
+    <h2 class="section-title">Sell your pieces</h2>
+    <p class="section-sub">Turn your wardrobe into someone else's treasure. We handle everything — photography, pricing, shipping.</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Submit</div>
+      <div class="step-body">Request a free consignment kit. Pack your pieces and send them to us — no cost to you.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Authenticate</div>
+      <div class="step-body">Our specialists inspect, authenticate, and grade each item within 72 hours of arrival.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-title">List</div>
+      <div class="step-body">We photograph, describe, and price your items using real market data. You approve before we go live.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-title">Earn</div>
+      <div class="step-body">Receive up to 80% of the sale price — paid out monthly via bank transfer or store credit.</div>
+    </div>
+  </div>
+  <div style="text-align: center; margin-top: 3rem;">
+    <a href="#" class="btn-primary">Start Selling</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-label">From the community</p>
+  <h2 class="section-title">What our buyers say</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Found a pristine Céline tote for a third of retail. The authentication certificate gave me complete peace of mind."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">SO</div>
+        <div>
+          <div class="testi-name">Sophie O.</div>
+          <div class="testi-loc">London, UK</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Sold three jackets through Reworn. The whole process was seamless — I didn't have to do anything after sending the box."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">MK</div>
+        <div>
+          <div class="testi-name">Marcus K.</div>
+          <div class="testi-loc">New York, USA</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"The editorial styling makes everything feel aspirational. This is how luxury thrifting should look and feel."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">AL</div>
+        <div>
+          <div class="testi-name">Aisha L.</div>
+          <div class="testi-loc">Paris, France</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <p class="section-label">Stay in the loop</p>
+  <h2 class="section-title" style="max-width: 520px;">First access to rare finds</h2>
+  <p class="section-sub">New pieces drop weekly. Subscribers get 24-hour early access and exclusive member pricing.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="your@email.com" />
+    <button class="nl-submit">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">REWORN</a>
+      <p class="footer-tagline">Curating the world's most beautiful pre-loved fashion since 2019. Sustainable, authenticated, extraordinary.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Womenswear</a></li>
+        <li><a href="#">Menswear</a></li>
+        <li><a href="#">Bags & Accessories</a></li>
+        <li><a href="#">Shoes</a></li>
+        <li><a href="#">Designer Brands</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Sell</div>
+      <ul class="footer-links">
+        <li><a href="#">How it Works</a></li>
+        <li><a href="#">Seller Portal</a></li>
+        <li><a href="#">Consignment FAQ</a></li>
+        <li><a href="#">Pricing & Payouts</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Reworn</a></li>
+        <li><a href="#">Authentication</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2024 Reworn. All rights reserved. <span style="margin: 0 0.5rem;">·</span> Privacy <span style="margin: 0 0.5rem;">·</span> Terms</div>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/">Instagram</a>
+      <a href="https://www.pinterest.com/?utm_source=homescreen_icon">Pinterest</a>
+      <a href="https://www.tiktok.com/en/">TikTok</a>
+       <a href="">Linkedin</a>
+        <a href="">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function setFilter(btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Subtle scroll-triggered fade for sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.product-card, .testi-card, .process-step, .brand-cell').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
